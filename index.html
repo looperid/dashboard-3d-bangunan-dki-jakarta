@@ -570,7 +570,7 @@
           <button class="close" id="infoClose" aria-label="Tutup detail">×</button>
           <span class="zone-tag"><span class="sw" id="infoSw"></span><span id="infoZone"></span></span>
           <h3 id="infoName"></h3>
-          <dl>
+          <dl id="infoDl">
             <dt>Wilayah</dt><dd id="infoWilayah"></dd>
             <dt>Kode zona</dt><dd class="mono" id="infoCode"></dd>
             <dt>Tinggi</dt><dd id="infoHeight"></dd>
@@ -583,6 +583,7 @@
               <li>Nama Bangunan dari Tata Ruang DKI Jakarta (total 1.202 bernama).</li>
               <li>Tinggi 3D bangunan dari RDTR DKI Jakarta.</li>
               <li>Jumlah Lantai adalah Estimasi dari Tinggi ÷ 3,5 m per-lantai.</li>
+              <li>Info tambahan (jenis, penggunaan, fungsi, kepemilikan, luas lantai bruto estimasi, penghuni, pengelola, status IMB/SLF &amp; sumber air gedung Pemda) dari Tata Ruang DKI Jakarta, tampil bila terisi.</li>
             </ol>
           </div>
           <div class="warn" id="infoWarn"></div>
@@ -659,7 +660,7 @@
         <p class="hint" style="margin:12px 0 0">Bangunan tercatat 0 m ditampilkan setinggi minimum 2,5 m sehingga berwarna kelas terendah; skala gradasi membentang sampai 400 m.</p>
         <button class="view-btn" id="gotoHeightMode" style="margin-top:12px">Lihat Warna Ketinggian di 3D</button>
       </div>
-      <div class="note"><b>Nama, tinggi &amp; jumlah lantai.</b> Sebagian besar bangunan tidak bernama (total 1.202 bernama) dan dashboard tidak mengarang nama. Identitas yang selalu ada di window keterangan: wilayah, zona, tinggi, jumlah lantai, dan elevasi dasar.<br><b>SUMBER:</b> 1. Nama Bangunan dari Tata Ruang DKI Jakarta (total 1.202 bernama). 2. Tinggi 3D bangunan dari RDTR DKI Jakarta. 3. Jumlah Lantai adalah Estimasi dari Tinggi ÷ 3,5 m per-lantai.</div>
+      <div class="note"><b>Nama, tinggi &amp; jumlah lantai.</b> Sebagian besar bangunan tidak bernama (total 1.202 bernama) dan dashboard tidak mengarang nama. Identitas yang selalu ada di window keterangan: wilayah, zona, tinggi, jumlah lantai, dan elevasi dasar; info tambahan (jenis, penggunaan, fungsi, kepemilikan, luas lantai bruto estimasi, penghuni, pengelola, status IMB/SLF &amp; sumber air gedung Pemda) tampil bila terisi.<br><b>SUMBER:</b> 1. Nama Bangunan dari Tata Ruang DKI Jakarta (total 1.202 bernama). 2. Tinggi 3D bangunan dari RDTR DKI Jakarta. 3. Jumlah Lantai adalah Estimasi dari Tinggi ÷ 3,5 m per-lantai. 4. Info tambahan dari Tata Ruang DKI Jakarta, tampil bila terisi.</div>
       
     </section>
 
@@ -672,7 +673,7 @@
       <p class="lede" id="landmarkLede"></p>
       <div class="panel" style="padding:6px 14px"><div class="rank-list" id="rankList"></div></div>
       <div class="note" style="margin-top:18px"><b>Catatan kualitas data.</b> Catatan tinggi yang tidak masuk akal (mis. 800 m) dikeluarkan dari peringkat Landmark Tertinggi lewat cek konsistensi; outlier tetap bisa diklik di tampilan 3D dan ditampilkan setinggi maks 320 m. <b>Tinggi terdata dapat berbeda dari tinggi arsitektural resmi</b> — peringkat ini berdasarkan tinggi yang terdata: THAMRIN NINE 299 m, INDONESIA ONE 297,1 m, GAMA Tower 285 m.</div>
-      <div class="note"><b>SUMBER:</b> 1. Nama Bangunan dari Tata Ruang DKI Jakarta (total 1.202 bernama). 2. Tinggi 3D bangunan dari RDTR DKI Jakarta. 3. Jumlah Lantai adalah Estimasi dari Tinggi ÷ 3,5 m per-lantai.</div>
+      <div class="note"><b>SUMBER:</b> 1. Nama Bangunan dari Tata Ruang DKI Jakarta (total 1.202 bernama). 2. Tinggi 3D bangunan dari RDTR DKI Jakarta. 3. Jumlah Lantai adalah Estimasi dari Tinggi ÷ 3,5 m per-lantai. 4. Info tambahan dari Tata Ruang DKI Jakarta, tampil bila terisi.</div>
     </section>
 
     <footer class="credit">Aplikasi ini dibuat oleh Nova Teddy C (087741406981) &amp; Winova (AI agent/assistant)</footer>
@@ -1434,11 +1435,15 @@ function renderRingkasan(){
     '(Mode Ringan tetap '+fmt(CAP_RINGAN)+' agar ponsel ringan), dimuat bertahap per wilayah; sisanya hanya bila Anda menekan “Muat sisanya”. '+
     fmt(zeroH)+' bangunan tercatat bertinggi 0 m dan ditampilkan setinggi minimum 2,5 m. '+
     'Tinggi terdata dapat berbeda dari tinggi arsitektural resmi. '+
+    'Info tambahan per bangunan tampil di window keterangan bila terisi: jenis terisi 87,1%, '+
+    'penggunaan 29,8%, fungsi 25,6%, kepemilikan 12,4% bangunan; sumber air hanya 6.201 gedung Pemda '+
+    'dan penghuni (dokumen perizinan) 175 bangunan. '+
     '<b>SUMBER:</b> 1. Nama Bangunan dari Tata Ruang DKI Jakarta (total 1.202 bernama). '+
     '2. Tinggi 3D bangunan dari RDTR DKI Jakarta. '+
     '3. Jumlah Lantai adalah Estimasi dari Tinggi ÷ 3,5 m per-lantai. '+
     '4. Pohon hijau adalah  Pohon Tajuk S2 (proksi NDVI Sentinel-2, bukan inventaris pohon). '+
-    '5. Jalan &amp; Sungai @ OpenStreetMap contributor.';
+    '5. Jalan &amp; Sungai @ OpenStreetMap contributor. '+
+    '6. Info tambahan dari Tata Ruang DKI Jakarta, tampil bila terisi.';
 }
 function renderHeightLegend(){
   var g=STATS.global, total=STATS.total;
@@ -1504,6 +1509,7 @@ function renderLandmark(){
     '<b>SUMBER:</b> 1. Nama Bangunan dari Tata Ruang DKI Jakarta (total 1.202 bernama). '+
     '2. Tinggi 3D bangunan dari RDTR DKI Jakarta. '+
     '3. Jumlah Lantai adalah Estimasi dari Tinggi ÷ 3,5 m per-lantai. '+
+    '4. Info tambahan dari Tata Ruang DKI Jakarta, tampil bila terisi. '+
     'Klik satu baris untuk terbang ke bangunannya di tampilan 3D.';
   var list=c.topNamed.filter(landmarkOk).slice(0,20),
       maxH=list.length?list[0].h:1;
@@ -3173,6 +3179,162 @@ function updateSemuaTiles(){
   });
 }
 
+/* ================= Info tambahan per bangunan =================
+   Jenis, penggunaan, fungsi, kepemilikan, luas lantai bruto estimasi,
+   penghuni & pengelola (dokumen perizinan gedung tinggi), status
+   IMB/SLF, dan sumber air gedung Pemda dari Tata Ruang DKI Jakarta.
+   Data dipecah per kelurahan (assets/data/info/<kode>.json.gz, kamus
+   teks bersama dimuat sekali) dan hanya dimuat malas saat bangunan
+   diklik, lalu di-cache. Kunci cocok: centroid poligon footprint
+   (desimeter, toleransi 0,1 m); kelurahan kandidat dari bounds
+   wilayah, berkas kelurahan entry yang tampil didahulukan. Hanya
+   field terisi yang ditampilkan di window keterangan. */
+var infoKamus=null, infoKamusPromise=null, infoKelCache={}, infoToken=0;
+function fetchGzJson(url){
+  return fetch(url).then(function(r){
+    if(!r.ok) throw new Error('Gagal memuat '+url+' ('+r.status+')');
+    return r.arrayBuffer();
+  }).then(function(buf){
+    var u8=new Uint8Array(buf);
+    if(u8[0]===0x1f && u8[1]===0x8b){
+      if(typeof DecompressionStream==='undefined')
+        throw new Error('DecompressionStream tidak didukung');
+      var ds=new DecompressionStream('gzip');
+      return new Response(new Blob([buf]).stream().pipeThrough(ds)).text();
+    }
+    return new TextDecoder('utf-8').decode(buf);
+  }).then(function(txt){ return JSON.parse(txt); });
+}
+function loadInfoKamus(){
+  if(infoKamus) return Promise.resolve(infoKamus);
+  if(!infoKamusPromise)
+    infoKamusPromise=fetchJsonRetry('assets/data/info/kamus.json')
+      .then(function(k){ infoKamus=k; return k; });
+  return infoKamusPromise;
+}
+function loadInfoKel(kode){
+  if(infoKelCache[kode]) return infoKelCache[kode];
+  var p=fetchGzJson('assets/data/info/'+kode+'.json.gz').then(function(d){
+    var map={};
+    d.r.forEach(function(row){
+      var key=row[0]+','+row[1];
+      if(map[key]) map[key].push(row); else map[key]=[row];
+    });
+    return map;
+  }).catch(function(){ return null; });
+  infoKelCache[kode]=p;
+  return p;
+}
+/* Centroid poligon footprint dalam desimeter (kunci data info tambahan;
+   cx,cy bangunan adalah rata-rata titik ring, bukan centroid poligon). */
+function ringCentroidDm(b){
+  var ring=b.ring, a=0, cx=0, cy=0, i, j, cr;
+  if(ring) for(i=0;i<ring.length;i+=2){
+    j=(i+2)%ring.length;
+    cr=ring[i]*ring[j+1]-ring[j]*ring[i+1];
+    a+=cr; cx+=(ring[i]+ring[j])*cr; cy+=(ring[i+1]+ring[j+1])*cr;
+  }
+  if(!ring || Math.abs(a)<1e-9) return [Math.round(b.cx*10),Math.round(b.cy*10)];
+  return [Math.round(cx/(3*a)*10), Math.round(cy/(3*a)*10)];
+}
+function infoCandidates(entry,cent){
+  var out=[], seen={}, x=cent[0]/10, y=cent[1]/10;
+  function push(kode){ if(kode && !seen[kode]){ seen[kode]=1; out.push(kode); } }
+  if(entry && /^\d{10}$/.test(entry.key)) push(entry.key);
+  var cands=[];
+  KOTA_ORDER.forEach(function(kota){
+    kelList(kota,'').forEach(function(item){
+      var bd=item.kel.bounds;
+      if(bd && x>=bd[0] && x<=bd[2] && y>=bd[1] && y<=bd[3])
+        cands.push(item.kel);
+    });
+  });
+  cands.sort(function(p,q){
+    return (Math.pow(p.cx-x,2)+Math.pow(p.cy-y,2)) -
+           (Math.pow(q.cx-x,2)+Math.pow(q.cy-y,2));
+  });
+  cands.forEach(function(kel){ push(kel.kode); });
+  push('tanpa-kelurahan');
+  return out;
+}
+function matchInfoRow(map,cent,estLuas){
+  var rows=map[cent[0]+','+cent[1]]||null;
+  if(!rows){
+    rows=[];
+    for(var dx=-1;dx<=1;dx++) for(var dy=-1;dy<=1;dy++){
+      if(!dx && !dy) continue;
+      var r=map[(cent[0]+dx)+','+(cent[1]+dy)];
+      if(r) rows=rows.concat(r);
+    }
+    if(!rows.length) return null;
+  }
+  if(rows.length===1) return rows[0];
+  /* Centroid sama (footprint bertumpuk): pilih luas estimasi terdekat
+     dengan footprint x lantai bangunan yang diklik. */
+  var best=rows[0], bd=Infinity;
+  rows.forEach(function(r){
+    var d=Math.abs((r[6]||0)-estLuas);
+    if(d<bd){ bd=d; best=r; }
+  });
+  return best;
+}
+function infoRows(r,k){
+  var out=[], v;
+  function teks(arr,idx,rapikan){
+    if(idx<0 || !arr || !arr[idx]) return null;
+    var s=arr[idx];
+    if(rapikan==='judul') s=titleCase(s);
+    return s.charAt(0).toUpperCase()+s.slice(1);
+  }
+  if(v=teks(k.jenis,r[4],'judul')) out.push(['Jenis',v]);
+  if(v=teks(k.penggunaan,r[3])) out.push(['Penggunaan',v]);
+  v=teks(k.fungsi,r[2])||teks(k.fungsi_perizinan,r[11]);
+  if(v) out.push(['Fungsi',v]);
+  if(v=teks(k.kepemilikan,r[5],'judul')) out.push(['Kepemilikan',v]);
+  if(r[6]>0) out.push(['Luas lantai bruto (estimasi)','±'+fmt(r[6])+' m²']);
+  if(r[7]>=0) out.push(['Penghuni (dokumen perizinan)',fmt(r[7])+' orang']);
+  if(r[8]>=0 && k.pengelola[r[8]]) out.push(['Pengelola',k.pengelola[r[8]]]);
+  if(r[9]>=0) out.push(['Status IMB',r[9]?'Ada':'Tidak ada']);
+  if(r[10]>=0) out.push(['Status SLF',r[10]?'Ada':'Tidak ada']);
+  if(r[12]>=0 && k.air[r[12]]) out.push(['Sumber air (gedung Pemda)',k.air[r[12]]]);
+  return out;
+}
+function setInfoExtra(rows){
+  var dl=$('infoDl');
+  dl.querySelectorAll('.info-extra').forEach(function(el){ el.remove(); });
+  if(!rows.length) return;
+  var frag=document.createDocumentFragment();
+  rows.forEach(function(r){
+    var dt=document.createElement('dt');
+    dt.className='info-extra'; dt.textContent=r[0];
+    var dd=document.createElement('dd');
+    dd.className='info-extra'; dd.textContent=r[1];
+    frag.appendChild(dt); frag.appendChild(dd);
+  });
+  var anchor=$('infoFloors');
+  anchor.parentNode.insertBefore(frag,anchor.nextSibling);
+}
+function loadInfoTambahan(entry,b){
+  var token=++infoToken;
+  setInfoExtra([['Info tambahan','memuat…']]);
+  var cent=ringCentroidDm(b);
+  var estLuas=ringArea(b)*(b.floors||Math.max(1,Math.round((b.h||0)/3.5)));
+  var cands=infoCandidates(entry,cent);
+  loadInfoKamus().then(function(kamus){
+    var i=0;
+    (function next(){
+      if(token!==infoToken) return;
+      if(i>=cands.length){ setInfoExtra([]); return; }
+      loadInfoKel(cands[i++]).then(function(map){
+        if(token!==infoToken) return;
+        var row=map?matchInfoRow(map,cent,estLuas):null;
+        if(row){ setInfoExtra(infoRows(row,kamus)); return; }
+        next();
+      });
+    })();
+  }).catch(function(){ if(token===infoToken) setInfoExtra([]); });
+}
+
 /* ================= Pilihan bangunan ================= */
 function pick(e){
   var rect=renderer.domElement.getBoundingClientRect();
@@ -3233,11 +3395,13 @@ function selectBuilding(entry,index){
     warn+=(warn?' ':'')+'Jumlah lantai resmi tercatat '+fmt(b.floors)+' tampak tidak wajar dibanding tingginya ('+fmt1(b.h)+' m) — ditampilkan apa adanya.';
   $('infoWarn').style.display=warn?'block':'none';
   $('infoWarn').textContent=warn;
+  loadInfoTambahan(entry,b);
   $('infoCard').classList.add('on');
   requestRender();
 }
 function clearSelection(){
   selected=null;
+  infoToken++;
   if(highlightGroup){
     while(highlightGroup.children.length){
       var ch=highlightGroup.children.pop();
