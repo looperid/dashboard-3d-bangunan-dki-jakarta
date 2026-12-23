@@ -16,20 +16,17 @@ jobs:
           gh release download info-zip-20261223 --pattern 'dashboard-dki-assets.zip' --dir /tmp/dl
           mkdir -p /tmp/x
           unzip -q /tmp/dl/dashboard-dki-assets.zip -d /tmp/x
-          find /tmp/x -maxdepth 5 -type d | sort | head -n 100
-          SRC=""
-          for p in /tmp/x/assets/data/info /tmp/x/data/info /tmp/x/info; do
-            if [ -d "$p" ]; then SRC="$p"; break; fi
-          done
-          if [ -z "$SRC" ]; then SRC=$(find /tmp/x -type d -path '*/assets/data/info' -print -quit); fi
-          if [ -z "$SRC" ]; then SRC=$(find /tmp/x -type d -name info -print -quit); fi
-          test -n "$SRC"
-          echo "Source info directory: $SRC"
-          find "$SRC" -type f | sort | head -n 20
+          for d in /tmp/x/*/; do echo "DIR $d count=$(find "$d" -type f | wc -l)"; find "$d" -maxdepth 1 -type f | sort | head -n 5; done
+          KEL_COUNT=$(find /tmp/x/kel-* -type f | wc -l)
+          echo "kel-* file count: $KEL_COUNT"
+          grep -rli 'thamrin nine' /tmp/x/kel-* | head -n 5 || true
+          echo "files mentioning fungsi: $(grep -rli 'fungsi' /tmp/x/kel-* | wc -l)"
+          test "$KEL_COUNT" -eq 262
           mkdir -p assets/data/info
-          cp -a "$SRC"/. assets/data/info/
-          COUNT=$(find assets/data/info -type f | wc -l)
+          find /tmp/x/kel-* -type f -exec cp -a -t assets/data/info/ {} +
+          COUNT=$(find assets/data/info -maxdepth 1 -type f | wc -l)
           echo "Info file count: $COUNT"
+          ls assets/data/info | head -n 20
           test "$COUNT" -eq 262
           rm .github/workflows/extract-info.yml
           git config user.name 'github-actions[bot]'
