@@ -1,0 +1,39 @@
+name: Extract info assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract info files from release ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eux
+          gh release download info-zip-20261223 --pattern 'dashboard-dki-assets.zip' --dir /tmp/dl
+          mkdir -p /tmp/x
+          unzip -q /tmp/dl/dashboard-dki-assets.zip -d /tmp/x
+          find /tmp/x -maxdepth 5 -type d | sort | head -n 100
+          SRC=""
+          for p in /tmp/x/assets/data/info /tmp/x/data/info /tmp/x/info; do
+            if [ -d "$p" ]; then SRC="$p"; break; fi
+          done
+          if [ -z "$SRC" ]; then SRC=$(find /tmp/x -type d -path '*/assets/data/info' -print -quit); fi
+          if [ -z "$SRC" ]; then SRC=$(find /tmp/x -type d -name info -print -quit); fi
+          test -n "$SRC"
+          echo "Source info directory: $SRC"
+          find "$SRC" -type f | sort | head -n 20
+          mkdir -p assets/data/info
+          cp -a "$SRC"/. assets/data/info/
+          COUNT=$(find assets/data/info -type f | wc -l)
+          echo "Info file count: $COUNT"
+          test "$COUNT" -eq 262
+          rm .github/workflows/extract-info.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/data/info .github/workflows/extract-info.yml
+          git commit -m 'Add 262 kelurahan info files under assets/data/info'
+          git push
