@@ -1,0 +1,52 @@
+name: Extract assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract ZIP
+        run: |
+          set -eux
+          curl -L -o /tmp/assets.zip https://github.com/looperid/dashboard-3d-bangunan-dki-jakarta/releases/download/assets-zip/dashboard-dki-assets.zip
+          ls -lh /tmp/assets.zip
+          mkdir -p /tmp/unz
+          unzip -q -o /tmp/assets.zip -d /tmp/unz
+          echo '=== TREE ==='
+          find /tmp/unz -maxdepth 4 | sort | head -n 300
+          echo '=== FILE COUNT ==='
+          find /tmp/unz -type f | wc -l
+          SRC=/tmp/unz
+          if [ ! -d "$SRC/assets" ] && [ ! -d "$SRC/assets-data" ]; then
+            TOP=$(find /tmp/unz -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            if [ -n "$TOP" ]; then SRC="$TOP"; fi
+          fi
+          echo "SRC=$SRC"
+          ls -la "$SRC"
+          mkdir -p assets/data/kel
+          if [ -d "$SRC/assets" ]; then cp -a "$SRC/assets/." assets/; fi
+          if [ -d "$SRC/assets-data" ]; then mkdir -p assets/data; cp -a "$SRC/assets-data/." assets/data/; fi
+          if [ -d "$SRC/data" ]; then mkdir -p assets/data; cp -a "$SRC/data/." assets/data/; fi
+          for d in "$SRC"/kel-*; do
+            [ -e "$d" ] || continue
+            if [ -d "$d" ]; then cp -a "$d/." assets/data/kel/; fi
+            if [ -f "$d" ]; then unzip -q -o "$d" -d assets/data/kel/ || cp -a "$d" assets/data/kel/; fi
+          done
+          for z in "$SRC"/kel-*.zip "$SRC"/assets-data/kel-*.zip; do
+            [ -f "$z" ] || continue
+            unzip -q -o "$z" -d assets/data/kel/ || true
+          done
+          if [ -f "$SRC/index.html" ]; then cp -a "$SRC/index.html" index.html; fi
+          echo '=== RESULT TREE ==='
+          find assets -type f | sort | head -n 300
+          find assets -type f | wc -l
+          du -sh assets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets index.html
+          git status --short | head -n 100
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m "Add dashboard assets"
+          git push
