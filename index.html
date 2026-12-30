@@ -535,6 +535,117 @@
     .north{bottom:calc(254px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .transport-card{z-index:8}
   }
+
+  /* ===== Jendela & menu kaca transparan (permintaan Nova, 30 Des 2026) =====
+     Semua panel keterangan/info/menu di atas peta jadi kaca gelap tembus
+     pandang dengan blur: isi peta tetap terlihat di baliknya, teks dijaga
+     terbaca dengan bayangan teks dan warna muted yang lebih terang.
+     Di ponsel panel juga lebih ringkas dan tidak saling menutupi:
+     menu atas melayang transparan di atas peta, kontrol yang dibuka
+     berupa grid dua kolom yang bisa digulir (tidak menelan layar),
+     legenda kiri dan minimap kanan berbagi lebar tanpa bertumpuk,
+     dock bawah ramping dua baris. Kontrol & legenda tetap default
+     tertutup di ponsel (lihat setHudCollapsed/setLegendCollapsed). */
+  .counter,.hud-title,.wilayah,.seg,.tool-btn,.slider-box,.legend-mini,
+  .osm-attr,.height-legend,.dock,.minimap,.transport-card,.north,
+  .progress-pill{
+    background:rgba(8,17,28,.52);
+    border-color:rgba(255,255,255,.24);
+    backdrop-filter:blur(12px) saturate(1.35);
+    -webkit-backdrop-filter:blur(12px) saturate(1.35);
+    text-shadow:0 1px 3px rgba(0,0,0,.55);
+  }
+  .info-card,.lod-pop{background:rgba(8,17,28,.46)}
+  .wilayah-panel{background:rgba(8,17,28,.66);
+    backdrop-filter:blur(14px) saturate(1.35);
+    -webkit-backdrop-filter:blur(14px) saturate(1.35);
+    text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .loading{background:rgba(8,17,28,.68);
+    backdrop-filter:blur(12px) saturate(1.3);
+    -webkit-backdrop-filter:blur(12px) saturate(1.3)}
+  .wilayah-btn,.wilayah select,.wp-search{background:rgba(22,40,60,.55)}
+  .seg button.active,.tool-btn[aria-pressed="true"],
+  .dock button[aria-pressed="true"],#transportBtn.layer-on,
+  nav.menu button.active{background:rgba(200,240,75,.85);text-shadow:none}
+  .dock .dock-presets button.active,.filter-chip{background:rgba(232,238,245,.85);text-shadow:none}
+  .counter span,.osm-attr,.transport-card p,.minimap{color:#c3d5e6}
+  .sidebar{background:linear-gradient(180deg,rgba(18,38,60,.94),rgba(13,26,41,.94) 55%)}
+
+  @media (max-width:900px){
+    /* Menu atas melayang transparan di atas peta (hanya tampilan 3D);
+       tampilan lain menu tetap di aliran halaman seperti semula. */
+    .layout{position:relative}
+    .layout:has(#view-3d.on) .sidebar{position:absolute;top:0;left:0;right:0;z-index:40;
+      background:linear-gradient(180deg,rgba(18,38,60,.58),rgba(13,26,41,.44));
+      border-bottom:1px solid rgba(255,255,255,.2);
+      backdrop-filter:blur(12px) saturate(1.35);
+      -webkit-backdrop-filter:blur(12px) saturate(1.35);
+      text-shadow:0 1px 3px rgba(0,0,0,.55)}
+    .layout:has(#view-3d.on) .stage-wrap{height:100dvh}
+    .brand{padding:7px 14px 0}
+    .brand .kicker{display:none}
+    .brand h1{font-size:15px;margin:0}
+    nav.menu{padding:5px 10px 7px;gap:5px}
+    nav.menu button{min-height:46px;padding:5px 3px;font-size:10.5px;gap:2px}
+    nav.menu button svg{width:15px;height:15px}
+
+    /* HUD atas mulai di bawah menu melayang (±84px) */
+    .hud-top{padding:92px 10px 8px;gap:6px}
+    .counter{font-size:10.5px;line-height:1.35;padding:6px 10px}
+    .counter b{font-size:12px}
+    #hudToggle{padding:7px 12px;font-size:12px;min-height:40px}
+
+    /* Kontrol yang dibuka: grid dua kolom ringkas, bisa digulir,
+       tidak lagi menutupi hampir seluruh peta */
+    .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;order:3;
+      /* +26px: baris berikutnya terlihat sebagian sebagai petunjuk gulir */
+      max-height:calc(20dvh + 26px);overflow-y:auto;padding:2px;scrollbar-width:thin;
+      -webkit-overflow-scrolling:touch}
+    .toolbar .seg{grid-column:1/-1}
+    .toolbar .seg button{flex:1;padding:7px 6px;font-size:12px}
+    .toolbar .tool-btn{width:100%;text-align:center;padding:8px 6px;font-size:12px;min-height:40px}
+    .toolbar .slider-box{justify-content:center;padding:2px 8px;font-size:12px;min-height:40px}
+    .toolbar .slider-box input[type=range]{width:64px}
+    .hud-row-2{gap:6px}
+    .wilayah{padding:5px 7px}
+    .wilayah-btn{min-height:38px;padding:6px 10px;font-size:12.5px}
+    #seluruhBtn{min-height:38px}
+    #densitySeg{flex:1}
+    #densitySeg button{flex:1;font-size:11px;padding:6px 4px}
+    #lodBtn{font-size:11px;padding:7px 9px;min-height:38px}
+
+    /* Bawah: dock ramping; legenda kiri & minimap kanan tidak bertumpuk */
+    .dock{gap:5px;padding:6px 8px;border-radius:16px}
+    .dock button{min-height:34px;padding:5px 7px;font-size:11px}
+    .dock .dock-presets button{padding:4px 5px;font-size:10.5px;min-height:30px}
+    .dock input[type=range]{width:54px;min-height:34px}
+    .dock-clock b{font-size:15px}
+    .hud-bottom{padding:8px 10px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .legend-wrap{max-width:calc(100vw - 126px);gap:5px}
+    .osm-attr{max-width:100%;font-size:10px;line-height:1.35;padding:4px 7px}
+    #legendToggle{padding:6px 11px;font-size:11.5px;min-height:34px}
+    .legend-mini{width:100%;font-size:11.5px}
+    .height-legend{width:100%}
+    .minimap{width:96px;right:10px;padding:6px 7px 4px;
+      bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .minimap canvas{height:56px}
+    .minimap .mm-foot{font-size:10px}
+    .north{width:40px;height:40px;right:12px;
+      bottom:calc(208px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+    /* Jendela yang dibuka pengguna: di atas dock, bisa digulir, kaca */
+    .transport-card,.info-card,.stage-wrap.height-mode .info-card,
+    .lod-pop,.stage-wrap.height-mode .lod-pop{
+      bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      max-height:48dvh;overflow-y:auto;z-index:11;
+      -webkit-overflow-scrolling:touch}
+    .transport-card{padding:11px 13px}
+    .info-card,.lod-pop{padding:13px 15px}
+    .wilayah-panel{left:8px;right:8px;top:8px}
+    .progress-pill{left:8px;max-width:calc(100vw - 126px);
+      bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .loading{width:min(330px,calc(100vw - 32px));padding:15px 17px}
+  }
 </style>
 </head>
 <body>
@@ -698,7 +809,7 @@
             <div class="legend-mini" id="legendMini" aria-label="Legenda zona, klik untuk menyaring"></div>
             <div class="osm-attr" id="terrainAttr" role="status"><span><span class="ln" style="background:linear-gradient(90deg,#b9c48f,#5c8f5e)"></span> Terrain DEMNAS © BIG — relief visual ×2, bukan survei</span><span id="terrainAttrText">· memuat…</span></div>
             <div class="osm-attr" id="osmAttr" role="status"><span><span class="ln road"></span> Jalan</span><span><span class="ln river"></span> Sungai</span><span id="osmAttrText">memuat lapisan dasar…</span></div>
-            <div class="osm-attr tree-attr" id="canopyTreeAttr" role="status"><span><span class="tree-dot s2"></span> Pohon Tajuk S2 — posisi ilustratif mengikuti kepadatan tajuk citra Sentinel-2 (proksi NDVI, bukan inventaris pohon)</span><span id="canopyTreeAttrText">· memuat…</span></div>
+            <div class="osm-attr tree-attr" id="canopyTreeAttr" role="status"><span><span class="tree-dot s2"></span> Pohon Tajuk S2 — posisi ilustratif, kepadatan tajuk Sentinel-2 (proksi NDVI, bukan inventaris pohon)</span><span id="canopyTreeAttrText">· memuat…</span></div>
             <div class="osm-attr tree-attr canopy-attr off" id="canopyAttr" role="status"><div class="canopy-row"><span>Tutupan tajuk Sentinel-2 (alas) — proksi NDVI, bukan inventaris pohon</span><span id="canopyAttrText">· memuat…</span></div><div class="canopy-grad" role="img" aria-label="Gradasi hijau fraksi tajuk per sel 50 meter, dari 20 persen sampai 100 persen"></div><div class="canopy-scale"><span>20%</span><span>fraksi tajuk per sel 50 m</span><span>100%</span></div></div>
           </div>
           <div class="hint-bar">Seret: putar · scroll/cubit: zoom · klik kanan-seret: geser · klik bangunan: detail · klik panah utara untuk orientasi ke utara. Tombol Wilayah memilih banyak kota/kecamatan/kelurahan sekaligus, termasuk Seluruh Jakarta. Pohon hijau adalah Pohon Tajuk S2 (proksi NDVI Sentinel-2, bukan inventaris pohon); mode Warna Ketinggian menampilkan legenda gradasi meter di kiri bawah. Dock bawah mengatur jam (Live WIB), cuaca, transportasi rel, dan hemat daya.</div>
@@ -4113,8 +4224,11 @@ function loadCurrent(reframe,userInitiated){
         });
       if(res.ok){
         var extra='';
-        if(liteDefaultNote && !multi && units[0].type==='kelurahan'){
-          extra='Contoh ringan: satu kelurahan utuh (±19 KB) — buka Kontrol lalu Wilayah untuk memilih banyak wilayah, termasuk Seluruh Jakarta.';
+        if(liteDefaultNote && !multi && units[0].type==='kelurahan' &&
+           !window.matchMedia('(max-width:900px)').matches){
+          /* di ponsel baris panduan ini dilewati agar penghitung ringkas
+             dan tidak menutupi peta; panduan sama ada di ⓘ Cara kerja LOD */
+          extra='Contoh ringan: satu kelurahan utuh (±19 KB) — buka Kontrol ▾ lalu Wilayah untuk wilayah lain/Seluruh Jakarta.';
         }else if(!multi && units[0].type==='kecamatan' && units[0].totalN>capSemua()){
           extra='Di atas batas nyaman — pilih satu kelurahan untuk lebih ringan.';
         }
@@ -4807,6 +4921,8 @@ function setTransportLayer(on){
 $('transportBtn').addEventListener('click',function(){
   if(transportPanelOpen){ setTransportPanel(false); return; }
   if(!state.transport) setTransportLayer(true); /* hidupkan lagi sekalian */
+  /* di ponsel panel tidak bertumpuk: Kontrol dilipat dulu */
+  if(window.matchMedia('(max-width:900px)').matches) setHudCollapsed(true);
   setTransportPanel(true);
 });
 $('transportLayerBtn').addEventListener('click',function(){
