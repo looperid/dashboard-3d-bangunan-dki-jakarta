@@ -5030,33 +5030,44 @@ setDensityUI();   /* default Cepat di ponsel/koneksi lambat, Padat di desktop ce
 setLiteUI();
 boot();
 
-/* Asia 3D Assets LOD2 (ilustratif, diperbesar 3x, bukan data eksisting) CC BY 4.0 PandhuWibowo */
+/* Asia 3D Assets LOD2 (ilustratif, diperbesar 3x, bukan data eksisting) CC BY 4.0 PandhuWibowo — lazy, default mati */
 (function(){
- var ASET=[["vehicles/angkot/angkot_lod2.glb", 120, 560, 0], ["vehicles/underbone_motorcycle/underbone_motorcycle_lod2.glb", 175, 552, 0], ["vehicles/becak/becak_lod2.glb", 225, 565, 0], ["vehicles/bakso_cart/bakso_cart_lod2.glb", 285, 592, 3.14159], ["buildings/warung/warung_lod2.glb", 345, 600, 3.14159], ["nature/rain_tree/rain_tree_lod2.glb", 430, 640, 0], ["buildings/joglo/joglo_lod2.glb", 520, 665, 0.785]], CDN='https://cdn.jsdelivr.net/gh/PandhuWibowo/asia-3d-assets@2a538a980b05f496fabce97ad0888fe82a839786/assets/', grup=null, dimuat=0;
- var d=document.createElement('div');
- d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:9999;background:rgba(0,0,0,.72);color:#fff;padding:8px 10px;border-radius:10px;font:12px/1.45 sans-serif;max-width:min(92vw,430px)';
- d.innerHTML='<b>Aset ilustratif LOD2</b> (diperbesar 3\u00d7, bukan data eksisting) \u00b7 Asia 3D Assets by PandhuWibowo, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:#9fd8ff">CC BY 4.0</a> \u00b7 <span id="asetFps">FPS: -</span> \u00b7 <span id="asetStatus">memuat aset\u2026</span><br><button id="asetLihat" style="margin-top:6px;padding:6px 10px;border-radius:8px;border:0;background:#2f9e6e;color:#fff;font-weight:700">Lihat aset (Monas selatan)</button> <button id="asetToggle" style="margin-top:6px;padding:6px 10px;border-radius:8px;border:0;background:#445;color:#fff">Sembunyikan aset</button>';
- document.body.appendChild(d);
- var fr=0,t0=performance.now();
- (function fps(){fr++;var n=performance.now();if(n-t0>=1000){var e=document.getElementById('asetFps');if(e)e.textContent='FPS: '+fr;fr=0;t0=n;}requestAnimationFrame(fps);})();
- document.getElementById('asetLihat').onclick=function(){if(typeof controls!=='undefined'&&typeof camera!=='undefined'&&controls&&camera){controls.target.set(320,10,600);camera.position.set(580,190,930);if(controls.update)controls.update();if(typeof requestRender==='function')requestRender();}};
- document.getElementById('asetToggle').onclick=function(){if(grup){grup.visible=!grup.visible;this.textContent=grup.visible?'Sembunyikan aset':'Tampilkan aset';if(typeof requestRender==='function')requestRender();}};
- function status(t){var s=document.getElementById('asetStatus');if(s)s.textContent=t;}
- import('https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js').then(function(m){
-  var tunggu=setInterval(function(){
-   if(!(typeof scene!=='undefined'&&scene&&typeof THREE!=='undefined'))return;
-   clearInterval(tunggu);
-   grup=new THREE.Group();grup.name='asia-3d-assets-lod2';scene.add(grup);
-   var loader=new m.GLTFLoader();
-   ASET.forEach(function(a){
-    loader.load(CDN+a[0],function(g){var o=g.scene;o.scale.setScalar(3);o.rotation.y=a[3];
-     var y=2;try{if(typeof terrainYAt==='function')y=terrainYAt(a[1],-a[2])+2;}catch(e){}
-     o.position.set(a[1],y,a[2]);grup.add(o);dimuat++;status('aset tampil '+dimuat+'/7');
-     if(typeof requestRender==='function')requestRender();},
-    undefined,function(e){status('gagal muat aset');console.warn('aset gagal',a[0],e);});
-   });
-  },600);
- }).catch(function(e){status('loader aset gagal');console.warn(e);});
+ var ASET=[["vehicles/angkot/angkot_lod2.glb",120,560,0],["vehicles/underbone_motorcycle/underbone_motorcycle_lod2.glb",175,552,0],["vehicles/becak/becak_lod2.glb",225,565,0],["vehicles/bakso_cart/bakso_cart_lod2.glb",285,592,3.14159],["buildings/warung/warung_lod2.glb",345,600,3.14159],["nature/rain_tree/rain_tree_lod2.glb",430,640,0],["buildings/joglo/joglo_lod2.glb",520,665,0.785]],CDN='https://cdn.jsdelivr.net/gh/PandhuWibowo/asia-3d-assets@2a538a980b05f496fabce97ad0888fe82a839786/assets/',grup=null,dimuat=0,mulai=false;
+ var w=document.createElement('div');
+ w.style.cssText='position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:9999;font:11px/1.4 sans-serif;color:#fff';
+ w.innerHTML='<button id="asetPill" aria-expanded="false" style="padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.62);color:#fff;font:600 11px sans-serif;cursor:pointer">Aset 3D \u25b8</button>'
+ +'<div id="asetPanel" hidden style="margin-top:6px;max-width:min(78vw,300px);background:rgba(0,0,0,.8);padding:8px 10px;border-radius:10px">'
+ +'<b>Aset ilustratif LOD2</b> (diperbesar 3\u00d7, bukan data eksisting) \u00b7 Asia 3D Assets by PandhuWibowo, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:#9fd8ff">CC BY 4.0</a><br>'
+ +'<span id="asetStatus">belum dimuat \u00b7 hemat data &amp; performa</span><br>'
+ +'<button id="asetMuat" style="margin-top:6px;padding:6px 10px;border-radius:8px;border:0;background:#2f9e6e;color:#fff;font-weight:700;cursor:pointer">Muat &amp; lihat aset</button> '
+ +'<button id="asetToggle" hidden style="margin-top:6px;padding:6px 10px;border-radius:8px;border:0;background:#445;color:#fff;cursor:pointer">Sembunyikan</button></div>';
+ document.body.appendChild(w);
+ var pill=document.getElementById('asetPill'),panel=document.getElementById('asetPanel'),btnMuat=document.getElementById('asetMuat'),btnToggle=document.getElementById('asetToggle');
+ pill.onclick=function(){var buka=panel.hidden;panel.hidden=!buka;pill.setAttribute('aria-expanded',String(buka));pill.textContent=buka?'Aset 3D \u25be':'Aset 3D \u25b8';};
+ function status(t){document.getElementById('asetStatus').textContent=t;}
+ function lihat(){if(typeof controls!=='undefined'&&typeof camera!=='undefined'&&controls&&camera){controls.target.set(320,10,600);camera.position.set(580,190,930);if(controls.update)controls.update();if(typeof requestRender==='function')requestRender();}}
+ btnToggle.onclick=function(){if(grup){grup.visible=!grup.visible;this.textContent=grup.visible?'Sembunyikan':'Tampilkan';btnMuat.textContent=grup.visible?'Lihat aset':'Muat & lihat aset';if(typeof requestRender==='function')requestRender();}};
+ btnMuat.onclick=function(){
+  if(grup){grup.visible=true;btnToggle.hidden=false;btnToggle.textContent='Sembunyikan';lihat();return;}
+  if(mulai)return;mulai=true;btnMuat.disabled=true;status('memuat aset 0/7\u2026');
+  import('https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js').then(function(m){
+   var tunggu=setInterval(function(){
+    if(!(typeof scene!=='undefined'&&scene&&typeof THREE!=='undefined'))return;
+    clearInterval(tunggu);
+    grup=new THREE.Group();grup.name='asia-3d-assets-lod2';scene.add(grup);
+    var loader=new m.GLTFLoader(),i=0;
+    (function berikut(){ /* berurutan satu-satu, bukan 7 paralel */
+     if(i>=ASET.length){status('aset tampil '+dimuat+'/7');btnMuat.disabled=false;btnMuat.textContent='Lihat aset';btnToggle.hidden=false;lihat();return;}
+     var a=ASET[i++];
+     loader.load(CDN+a[0],function(g){var o=g.scene;o.scale.setScalar(3);o.rotation.y=a[3];
+      var y=2;try{if(typeof terrainYAt==='function')y=terrainYAt(a[1],-a[2])+2;}catch(e){}
+      o.position.set(a[1],y,a[2]);grup.add(o);dimuat++;status('memuat aset '+dimuat+'/7\u2026');
+      if(typeof requestRender==='function')requestRender();berikut();},
+     undefined,function(e){console.warn('aset gagal',a[0],e);berikut();});
+    })();
+   },400);
+  }).catch(function(e){mulai=false;btnMuat.disabled=false;status('loader aset gagal, coba lagi');console.warn(e);});
+ };
 })();
 </script>
 </body>
