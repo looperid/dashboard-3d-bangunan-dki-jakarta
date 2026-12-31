@@ -647,6 +647,309 @@
     .loading{width:min(330px,calc(100vw - 32px));padding:15px 17px}
   }
 </style>
+
+<style id="ui-indomap-2026">
+  /* ===== Redesain UI bahasa visual INDOMAP (orisinal) 31 Des 2026 =====
+     Peta bintang utama memenuhi layar; semua keterangan jadi panel/drawer
+     tertutup default; rail navigasi kiri bawah; dock terang bawah;
+     chrome empat sudut ringkas. */
+  :root{--ui-ink:#17301f;--ui-muted:#5c7263;--ui-lime:#b7e33c;--ui-lime-d:#7fae12;
+    --ui-glass:rgba(255,255,255,.92);--ui-line:rgba(23,48,31,.14);
+    --ui-shadow:0 10px 34px -12px rgba(10,30,18,.45)}
+  html,body{height:100%;overflow:hidden}
+  body{padding-bottom:0;background:#101c29}
+  .layout{display:block;min-height:0}
+  main{display:block}
+  footer.credit{display:none}
+  #view-3d{display:block!important;max-width:none;padding:0;margin:0}
+  .stage-wrap{height:100dvh!important;min-height:0}
+
+  /* --- Sidebar lama -> drawer Info tertutup default --- */
+  .sidebar{position:fixed;left:12px;top:12px;bottom:92px;width:min(334px,calc(100vw - 24px));
+    height:auto;z-index:36;border-radius:18px;overflow-y:auto;overscroll-behavior:contain;
+    transform:translateX(calc(-100% - 24px));transition:transform .28s ease;
+    box-shadow:var(--ui-shadow);text-shadow:none}
+  .sidebar.drawer-open{transform:none}
+  .sidebar .brand{padding:20px 20px 14px}
+  .sidebar .brand p{display:block}
+  .sidebar nav.menu{display:flex;flex-direction:column;padding:14px 12px;gap:4px}
+  .sidebar nav.menu button{flex-direction:row;justify-content:flex-start;min-height:46px;
+    font-size:14.5px;padding:11px 12px;text-align:left}
+  .sidebar nav.menu button .badge{display:inline-block}
+  .sidebar .side-note{display:block}
+  .drawer-close{position:sticky;top:10px;float:right;margin:10px 12px 0 0;z-index:2;
+    width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.12);color:#fff;font-size:19px;line-height:1}
+  .drawer-sumber{margin:0 16px 16px;font-size:11.5px;line-height:1.6;color:var(--side-muted);
+    border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+  .drawer-sumber b{color:var(--side-ink)}
+  .drawer-sumber ol{margin:6px 0 0;padding-left:17px}
+
+  /* --- View Ringkasan/Legenda/Landmark -> panel melayang di atas peta --- */
+  .view:not(#view-3d){position:fixed;left:12px;top:12px;bottom:92px;z-index:35;
+    width:min(640px,calc(100vw - 24px));max-width:none;margin:0;padding:22px 24px 26px;
+    overflow-y:auto;overscroll-behavior:contain;background:var(--panel);color:var(--ink);
+    border:1px solid var(--line);border-radius:18px;box-shadow:var(--ui-shadow)}
+  .view-close{position:sticky;top:0;float:right;z-index:2;width:40px;height:40px;
+    border-radius:50%;border:1px solid var(--line);background:var(--panel2);
+    color:var(--ink);font-size:19px;line-height:1}
+
+  /* --- Chrome kiri atas: judul + wilayah + penghitung ringkas --- */
+  .hud-top{padding:12px;gap:7px;right:auto;max-width:min(430px,calc(100vw - 96px))}
+  .hud-row{flex-direction:column;align-items:flex-start;gap:7px;flex-wrap:nowrap}
+  .hud-title{display:block;background:var(--ui-glass);color:var(--ui-ink);
+    border:1px solid var(--ui-line);border-radius:14px;padding:8px 14px 9px;
+    box-shadow:var(--ui-shadow);backdrop-filter:blur(10px);text-shadow:none;max-width:100%}
+  .hud-title::before{content:"DASHBOARD 3D BANGUNAN DKI JAKARTA";display:block;
+    font-size:9.5px;font-weight:800;letter-spacing:.13em;color:var(--ui-lime-d)}
+  .hud-title b{font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hud-title span{font-size:11px;color:var(--ui-muted)}
+  .counter{background:rgba(10,26,18,.62);color:#e6f2e2;border:1px solid rgba(255,255,255,.18);
+    border-radius:11px;padding:6px 11px;font-size:11px;line-height:1.4;max-width:100%;
+    backdrop-filter:blur(8px)}
+  .counter b{font-size:12px}
+  .counter{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hud-row-2{display:block!important}
+  .wilayah{background:transparent;border:0;padding:0;backdrop-filter:none}
+  .wilayah-btn{background:var(--ui-glass);color:var(--ui-ink);border:1px solid var(--ui-line);
+    border-radius:99px;padding:8px 14px;min-height:42px;box-shadow:var(--ui-shadow);
+    backdrop-filter:blur(10px);max-width:calc(100vw - 96px)}
+  .wilayah-btn::before{content:"⌕";font-size:17px;font-weight:800;color:var(--ui-lime-d)}
+  .wilayah-btn .wb-label{color:var(--ui-muted)}
+  #wilayahSummary{color:var(--ui-ink);max-width:min(240px,52vw)}
+  #hudToggle{display:none!important}
+  .toolbar{display:none} /* dipindah ke panel Peta oleh JS */
+  .filter-chip{box-shadow:var(--ui-shadow)}
+
+  /* --- Chrome kanan atas: skala + kompas --- */
+  #chromeTR{position:absolute;top:12px;right:12px;z-index:7;display:flex;
+    flex-direction:column;align-items:flex-end;gap:7px}
+  #scalePill{background:var(--ui-glass);color:var(--ui-ink);border:1px solid var(--ui-line);
+    border-radius:9px;padding:5px 10px;font-size:11px;font-weight:800;
+    font-variant-numeric:tabular-nums;box-shadow:var(--ui-shadow);backdrop-filter:blur(10px)}
+  #scalePill::before{content:"";display:block;height:4px;margin-bottom:3px;
+    border-left:2px solid var(--ui-ink);border-right:2px solid var(--ui-ink);
+    border-bottom:2px solid var(--ui-ink)}
+  .north{position:static;width:44px;height:44px;background:var(--ui-glass);
+    border:1px solid var(--ui-line);box-shadow:var(--ui-shadow);backdrop-filter:blur(10px)}
+  .north svg text{fill:var(--ui-ink)}
+  .north svg path[stroke]{stroke:var(--ui-muted)}
+
+  /* --- Rail navigasi kiri bawah --- */
+  .rail{position:absolute;left:12px;bottom:96px;z-index:8;display:flex;flex-direction:column;
+    gap:2px;background:var(--ui-glass);border:1px solid var(--ui-line);border-radius:16px;
+    padding:6px;box-shadow:var(--ui-shadow);backdrop-filter:blur(10px)}
+  .rail button{width:42px;height:42px;min-height:42px;border:0;background:transparent;
+    border-radius:11px;color:var(--ui-ink);display:grid;place-items:center;padding:0}
+  .rail button:hover{background:rgba(127,174,18,.16)}
+  .rail button:active{background:var(--ui-lime)}
+  .rail .rail-sep{height:1px;background:var(--ui-line);margin:3px 6px}
+  .rail svg{display:block}
+
+  /* --- Dock bawah terang --- */
+  .dock{background:var(--ui-glass);color:var(--ui-ink);border:1px solid var(--ui-line);
+    box-shadow:var(--ui-shadow);backdrop-filter:blur(12px) saturate(1.2);text-shadow:none;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-width:min(1180px,calc(100% - 24px));padding:8px 12px;border-radius:18px;z-index:20}
+  .dock-clock b{color:var(--ui-ink);font-size:20px}
+  .dock-clock span{color:var(--ui-muted)}
+  .dock button{background:transparent;border:1px solid transparent;color:var(--ui-ink);
+    border-radius:11px;padding:7px 10px;font-size:12px;min-height:42px}
+  .dock button:hover{background:rgba(127,174,18,.14)}
+  .dock button[aria-pressed="true"],#transportBtn.layer-on{background:var(--ui-lime);
+    color:#1a2608;border-color:var(--ui-lime)}
+  #transportBtn[aria-expanded="true"],.dock button[aria-expanded="true"]{
+    box-shadow:inset 0 0 0 2px rgba(23,48,31,.5)}
+  .dock .dock-presets{background:rgba(23,48,31,.06);border:1px solid var(--ui-line)}
+  .dock .dock-presets button{min-height:34px;padding:5px 8px}
+  .dock .dock-presets button.active{background:#17301f;color:#fff}
+  .dock input[type=range]{accent-color:var(--ui-lime-d);width:110px}
+  .dock .dock-sep{background:var(--ui-line)}
+  .dock-stats{color:var(--ui-muted)}
+
+  /* --- Panel generik Peta / Pengaturan --- */
+  .ui-panel{position:absolute;right:12px;top:118px;z-index:15;width:min(364px,calc(100vw - 24px));
+    max-height:calc(100dvh - 214px);overflow-y:auto;overscroll-behavior:contain;display:none;
+    background:var(--ui-glass);color:var(--ui-ink);border:1px solid var(--ui-line);
+    border-radius:18px;padding:16px 18px;box-shadow:var(--ui-shadow);
+    backdrop-filter:blur(12px) saturate(1.2)}
+  .ui-panel.on{display:block}
+  .ui-panel h3{margin:0 44px 4px 0;font-size:16px}
+  .ui-panel .ui-hint{margin:0 0 12px;font-size:12px;line-height:1.55;color:var(--ui-muted)}
+  .ui-panel h4{margin:16px 0 8px;font-size:11px;font-weight:800;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ui-muted)}
+  .ui-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;
+    border:1px solid var(--ui-line);background:rgba(23,48,31,.06);color:var(--ui-ink);
+    font-size:19px;line-height:1}
+  .ui-panel .toolbar{display:flex!important;flex-direction:column;align-items:stretch;gap:7px;
+    flex:none;width:auto;max-height:none;overflow:visible}
+  .ui-panel .tool-btn,.ui-panel .slider-box{background:rgba(23,48,31,.05);color:var(--ui-ink);
+    border:1px solid var(--ui-line);border-radius:11px;padding:9px 12px;font-size:13px;
+    min-height:42px;text-align:left;backdrop-filter:none;text-shadow:none;width:100%}
+  .ui-panel .tool-btn[aria-pressed="true"]{background:var(--ui-lime);color:#1a2608;
+    border-color:var(--ui-lime-d)}
+  .ui-panel .seg{background:rgba(23,48,31,.06);border:1px solid var(--ui-line);
+    backdrop-filter:none;width:100%}
+  .ui-panel .seg button{flex:1;color:var(--ui-muted);min-height:38px}
+  .ui-panel .seg button.active{background:#17301f;color:#fff}
+  .ui-panel .seg .seg-label{display:none}
+  .ui-panel .slider-box{display:flex;align-items:center;gap:9px}
+  .ui-panel .slider-box input[type=range]{flex:1;width:auto;accent-color:var(--ui-lime-d)}
+  .ui-panel #powerBtn{width:100%;text-align:left;background:rgba(23,48,31,.05);
+    color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:11px;
+    padding:9px 12px;font-size:13px;font-weight:700;min-height:42px}
+  .ui-panel #powerBtn[aria-pressed="true"]{background:var(--ui-lime);color:#1a2608}
+
+  /* Legenda + atribusi di dalam panel Peta (terang) */
+  .ui-panel .legend-wrap{max-width:none}
+  .ui-panel #legendToggle{display:none!important}
+  .ui-panel .legend-mini{display:grid!important;background:transparent;border:0;
+    color:var(--ui-ink);backdrop-filter:none;text-shadow:none;min-width:0;width:100%;
+    padding:0;grid-template-columns:1fr 1fr;gap:1px 12px}
+  .ui-panel .legend-mini button{color:var(--ui-ink);min-height:32px}
+  .ui-panel .legend-mini button:hover{background:rgba(127,174,18,.14)}
+  .ui-panel .legend-mini .cnt{color:var(--ui-muted)}
+  .ui-panel .height-legend{background:transparent;border:0;color:var(--ui-ink);
+    backdrop-filter:none;text-shadow:none;width:100%;padding:0}
+  .ui-panel .height-legend .hl-title{color:var(--ui-ink)}
+  .ui-panel .hl-ticks{color:var(--ui-muted)}
+  .ui-panel .osm-attr{background:rgba(23,48,31,.05);border:1px solid var(--ui-line);
+    color:var(--ui-muted);backdrop-filter:none;text-shadow:none;max-width:none;
+    margin-top:7px;font-size:11px}
+  .ui-panel .canopy-scale{color:var(--ui-muted)}
+  .hud-bottom{display:none!important}
+
+  /* --- Panel wilayah / transportasi / LOD / info: terang, satu-satu --- */
+  .wilayah-panel{left:12px;top:118px;width:min(640px,calc(100vw - 24px));
+    max-height:calc(100dvh - 214px);background:var(--ui-glass);color:var(--ui-ink);
+    border:1px solid var(--ui-line);box-shadow:var(--ui-shadow);text-shadow:none;z-index:16}
+  .wp-head h3{color:var(--ui-ink)} .wp-head p{color:var(--ui-muted)}
+  .wp-close{width:40px;height:40px;background:rgba(23,48,31,.06);color:var(--ui-ink);
+    border:1px solid var(--ui-line)}
+  .wp-section h4{color:var(--ui-muted)}
+  .wp-search{background:#fff;color:var(--ui-ink);border:1px solid var(--ui-line)}
+  .wp-search::placeholder{color:var(--ui-muted)}
+  .wp-row{background:rgba(23,48,31,.04)}
+  .wp-row:hover{background:rgba(127,174,18,.12)}
+  .wp-row.checked{background:rgba(183,227,60,.25);border-color:var(--ui-lime-d)}
+  .wp-row .wp-nm{color:var(--ui-ink)} .wp-row .wp-meta,.wp-row .wp-cnt{color:var(--ui-muted)}
+  .wp-row input[type=checkbox]{accent-color:var(--ui-lime-d)}
+  .wp-foot{border-top:1px solid var(--ui-line)}
+  .wp-summary{color:var(--ui-ink)} .wp-summary b{color:var(--ui-ink)}
+  .wp-warn{color:#8a5a00}
+  .wilayah-panel .tool-btn{background:rgba(23,48,31,.05);color:var(--ui-ink);
+    border:1px solid var(--ui-line);backdrop-filter:none;text-shadow:none;min-height:42px}
+  .transport-card{right:12px;top:118px;width:min(420px,calc(100vw - 24px));
+    max-height:calc(100dvh - 214px);overflow-y:auto;overscroll-behavior:contain;
+    background:var(--ui-glass);color:var(--ui-ink);border:1px solid var(--ui-line);
+    box-shadow:var(--ui-shadow);text-shadow:none;z-index:15}
+  .transport-head h3{color:var(--ui-ink)}
+  .transport-card p{color:var(--ui-muted)}
+  .transport-card .route{color:var(--ui-ink);min-height:40px}
+  .transport-card .route:hover{background:rgba(127,174,18,.14)}
+  .transport-card .route small{color:var(--ui-muted)}
+  .transport-close{background:rgba(23,48,31,.06);color:var(--ui-ink);border:1px solid var(--ui-line)}
+  .transport-layer-btn{border-color:var(--ui-lime-d);background:rgba(183,227,60,.3);color:#3d5c05}
+  .transport-layer-btn[aria-pressed="false"]{border-color:var(--ui-line);
+    background:rgba(23,48,31,.05);color:var(--ui-muted)}
+  .transport-card .note-illus{color:#8a5a00;border-top-color:var(--ui-line)}
+  .lod-pop{left:76px;bottom:96px;width:min(400px,calc(100vw - 100px));
+    max-height:calc(100dvh - 220px);overflow-y:auto;background:var(--ui-glass);
+    color:var(--ui-ink);border:1px solid var(--ui-line);box-shadow:var(--ui-shadow);
+    text-shadow:none;z-index:15}
+  .lod-pop b{color:var(--ui-ink)}
+  .lod-pop .close{width:40px;height:40px;background:rgba(23,48,31,.06);
+    color:var(--ui-ink);border:1px solid var(--ui-line)}
+  .info-card{right:12px;bottom:96px;width:min(330px,calc(100vw - 24px));
+    max-height:calc(100dvh - 230px);overflow-y:auto;overscroll-behavior:contain;
+    background:var(--ui-glass);color:var(--ui-ink);border:1px solid var(--ui-line);
+    box-shadow:var(--ui-shadow);text-shadow:none;z-index:15}
+  .stage-wrap.height-mode .info-card{bottom:96px}
+  .info-card h3{color:var(--ui-ink)}
+  .info-card .zone-tag{color:var(--ui-muted)}
+  .info-card dt{color:var(--ui-muted)} .info-card dd{color:var(--ui-ink)}
+  .info-card .src{color:var(--ui-muted)} .info-card .src b{color:var(--ui-ink)}
+  .info-card .close{width:40px;height:40px;background:rgba(23,48,31,.06);
+    color:var(--ui-ink);border:1px solid var(--ui-line)}
+  .info-card .focus-btn{background:#17301f;color:#fff;border-color:#17301f;min-height:44px}
+  .info-card .warn{color:#8a5a00;background:rgba(253,199,90,.25);border-color:rgba(138,90,0,.35)}
+
+  /* --- Minimap kanan bawah + kredit/atribusi ringkas --- */
+  .minimap{right:12px;bottom:96px;width:132px;background:var(--ui-glass);
+    border:1px solid var(--ui-line);box-shadow:var(--ui-shadow);color:var(--ui-muted);
+    text-shadow:none;padding:6px 7px 4px}
+  .minimap canvas{height:82px}
+  .minimap.mm-off{display:none}
+  #creditPill{position:absolute;right:12px;bottom:252px;z-index:6;max-width:300px;
+    text-align:right;font-size:10px;line-height:1.45;color:#eaf4e4;
+    text-shadow:0 1px 4px rgba(0,0,0,.75);pointer-events:none}
+  #trainCard{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;z-index:16;
+    display:none;align-items:center;gap:10px;max-width:calc(100vw - 24px);
+    background:rgba(10,26,18,.88);color:#eaf4e4;border:1px solid rgba(255,255,255,.2);
+    border-radius:14px;padding:9px 8px 9px 14px;font-size:12.5px;line-height:1.45;
+    box-shadow:var(--ui-shadow);backdrop-filter:blur(10px)}
+  #trainCard.on{display:flex}
+  #trainCard b{color:#fff}
+  #trainCard button{flex:none;width:36px;height:36px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);
+    color:#fff;font-size:16px;line-height:1}
+  .progress-pill{bottom:96px;background:rgba(10,26,18,.78);z-index:18}
+  .loading{z-index:19}
+
+  @media (max-width:900px){
+    .hud-top{padding:10px;max-width:calc(100vw - 84px)}
+    .hud-title{max-width:calc(100vw - 116px)}
+    .hud-title b{font-size:14.5px}
+    .hud-title span{display:none}
+    .counter{font-size:10.5px;max-width:calc(100vw - 104px);-webkit-line-clamp:2}
+    .wilayah-btn{min-height:42px;padding:7px 12px}
+    #chromeTR{top:10px;right:10px}
+    .north{width:42px;height:42px}
+    .rail{left:10px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .rail button{width:42px;height:42px}
+    .dock{left:8px;right:8px;transform:none;max-width:none;justify-content:flex-start;
+      flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+      gap:5px;padding:7px 9px;
+      bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .dock::-webkit-scrollbar{display:none}
+    .dock>*{flex:none}
+    .dock-clock b{font-size:16px}
+    .dock button{min-height:42px;padding:6px 8px;font-size:11.5px}
+    .dock .dock-presets button{min-height:34px;padding:4px 6px;font-size:11px}
+    .dock input[type=range]{width:66px}
+    .dock .dock-sep{display:block}
+    .dock-clock{order:1} #liveBtn{order:2} #timeSlider{order:3}
+    .dock .dock-presets{order:4} .dock .dock-sep{order:5}
+    #weatherBtn{order:6} #transportBtn{order:7}
+    #petaBtn{order:8} #infoBtn{order:9} #aturBtn{order:10}
+    .hud-title::before{font-size:8.5px;letter-spacing:.09em}
+    .minimap{display:none;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .minimap.mm-on{display:block}
+    #creditPill{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      right:10px;max-width:52vw;font-size:9.5px}
+    .sidebar{left:8px;top:8px;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .view:not(#view-3d){left:8px;top:8px;right:8px;width:auto;padding:18px 16px 22px;
+      bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .ui-panel{left:8px;right:8px;top:auto;width:auto;max-height:54dvh;
+      bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .transport-card{left:8px;right:8px;top:auto;width:auto;max-height:45dvh;
+      bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #routeList{grid-template-columns:1fr}
+    .wilayah-panel{left:8px;right:8px;top:8px;width:auto;
+      max-height:calc(100dvh - 100px)}
+    .lod-pop{left:8px;right:8px;width:auto;max-height:54dvh;
+      bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .info-card,.stage-wrap.height-mode .info-card{left:8px;right:8px;width:auto;
+      max-height:45dvh;border-radius:18px 18px 14px 14px;padding-top:22px;
+      bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .info-card::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);
+      width:44px;height:5px;border-radius:99px;background:rgba(23,48,31,.28)}
+    #trainCard{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .progress-pill{left:8px;transform:none;max-width:calc(100vw - 84px);
+      bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+</style>
+
 </head>
 <body>
 <div class="layout">
@@ -831,6 +1134,40 @@
           <canvas id="minimapCanvas" width="264" height="184"></canvas>
           <div class="mm-foot"><span>Jakarta U↑</span><span id="scaleText">—</span></div>
         </div>
+        
+        <!-- UI INDOMAP orisinal: chrome kanan atas, rail, panel, kredit -->
+        <div id="chromeTR">
+          <div id="scalePill" title="Skala peta perkiraan">—</div>
+        </div>
+        <nav class="rail" aria-label="Navigasi peta">
+          <button id="zoomInBtn" type="button" aria-label="Perbesar peta (zoom in)" title="Perbesar (zoom in)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button id="zoomOutBtn" type="button" aria-label="Perkecil peta (zoom out)" title="Perkecil (zoom out)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <span class="rail-sep" aria-hidden="true"></span>
+          <button id="railNorthBtn" type="button" aria-label="Kembalikan orientasi ke utara" title="Utara di atas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 5l2.4 6L12 9.6 9.6 11z" fill="currentColor" stroke="none"/><path d="M12 14.4V19" stroke-linecap="round"/></svg></button>
+          <button id="homeBtn" type="button" aria-label="Kembali ke tampilan awal wilayah" title="Tampilan awal (home)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></button>
+          <button id="fsBtn" type="button" aria-label="Layar penuh" title="Layar penuh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </nav>
+        <section class="ui-panel" id="panelPeta" role="dialog" aria-label="Peta dan layer" aria-hidden="true">
+          <button class="ui-close" type="button" data-close-panel aria-label="Tutup panel Peta">×</button>
+          <h3>Peta &amp; Layer</h3>
+          <p class="ui-hint">Warna, lapisan alas, legenda, dan atribusi. Panel tertutup tidak mematikan layer.</p>
+          <div id="petaControls"></div>
+          <h4>Legenda &amp; atribusi</h4>
+          <div id="petaLegend"></div>
+        </section>
+        <section class="ui-panel" id="panelAtur" role="dialog" aria-label="Pengaturan" aria-hidden="true">
+          <button class="ui-close" type="button" data-close-panel aria-label="Tutup panel Pengaturan">×</button>
+          <h3>Pengaturan</h3>
+          <p class="ui-hint">Hemat daya / Mode Ringan mengurangi bangunan tampil, resolusi, dan kendaraan ilustratif agar HP tetap lancar.</p>
+          <div id="aturControls"></div>
+          <h4>Kepadatan data &amp; LOD</h4>
+          <div id="aturDensity"></div>
+          <h4>Minimap</h4>
+          <button class="tool-btn" id="minimapToggle" type="button" aria-pressed="false">Minimap: Mati</button>
+        </section>
+        <div id="trainCard" role="status"><span id="trainCardText"></span><button id="trainCardClose" type="button" aria-label="Tutup kartu kereta">×</button></div>
+        <div id="creditPill">Terrain DEMNAS © BIG · Jalan &amp; sungai © OpenStreetMap contributors · Tajuk Sentinel-2 (proksi NDVI)<br>Aplikasi ini dibuat oleh Nova Teddy C &amp; Winova (AI agent/assistant)</div>
+
         <div class="dock" role="toolbar" aria-label="Dock waktu, cuaca, transportasi, dan hemat daya">
           <div class="dock-clock"><b id="dockClock">--:--</b><span id="dockClockZone">WIB</span></div>
           <button id="liveBtn" type="button" aria-pressed="true" title="Ikuti jam Jakarta saat ini">Live</button>
@@ -2949,6 +3286,116 @@ function loadRoads(){
   })();
 }
 
+
+/* ===== Geometri gabungan kendaraan/kereta (1 draw call per gerbong) =====
+   Kotak-kotak kecil (badan, strip, jendela, pintu, bogie, pantograf,
+   bayangan kontak) digabung jadi satu BufferGeometry ber-warna vertex,
+   implementasi orisinal agar rangkaian panjang tetap ringan di HP. */
+function mergeParts(parts){
+  var pos=[],nor=[],col=[],c=new THREE.Color();
+  parts.forEach(function(pt){
+    var g=pt.geo.toNonIndexed();
+    var m=new THREE.Matrix4(), e=new THREE.Euler(pt.rx||0,pt.ry||0,pt.rz||0);
+    m.compose(new THREE.Vector3(pt.x||0,pt.y||0,pt.z||0),
+      new THREE.Quaternion().setFromEuler(e),
+      new THREE.Vector3(pt.sx||1,pt.sy||1,pt.sz||1));
+    g.applyMatrix4(m);
+    var pa=g.getAttribute('position'), na=g.getAttribute('normal');
+    c.setHex(pt.color);
+    for(var i=0;i<pa.count;i++){
+      pos.push(pa.getX(i),pa.getY(i),pa.getZ(i));
+      nor.push(na.getX(i),na.getY(i),na.getZ(i));
+      col.push(c.r,c.g,c.b);
+    }
+    g.dispose();
+  });
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  return geo;
+}
+function box(w,h,d){ return new THREE.BoxGeometry(w,h,d); }
+/* Spesifikasi rangkaian per moda (livery generik, tanpa logo operator):
+   jumlah gerbong dibedakan masuk akal; kecepatan di RAIL_ROUTES.speed
+   bersifat ilustratif, bukan jadwal/volume lalu lintas. */
+var TRAIN_SPEC={
+  krl:   {kmh:60, cars:8, len:20,   w:5.0, body:0xe8ecee, doors:4, panto:[1,4]},
+  mrt:   {kmh:70, cars:6, len:20.5, w:5.0, body:0xf0f2f4, doors:3, panto:[2]},
+  lrtj:  {kmh:60, cars:2, len:18,   w:4.8, body:0xf0f2f4, doors:3, panto:[0]},
+  lrtjb: {kmh:70, cars:6, len:18,   w:4.8, body:0xeceef2, doors:3, panto:[1,4]},
+  kajj:  {kmh:90, cars:8, len:21,   w:5.0, body:0xdfe6e2, doors:2, panto:[], loco:true},
+  whoosh:{kmh:300, cars:8, len:25,   w:5.4, body:0xf4f6f8, doors:2, panto:[2,5], nose:7.5}
+};
+var _carGeoCache={};
+function carGeometry(route,kind){ /* kind: cab|mid|panto|loco */
+  var key=route.id+':'+kind;
+  if(_carGeoCache[key]) return _carGeoCache[key];
+  var sp=TRAIN_SPEC[route.id], L=sp.len, W=sp.w, parts=[];
+  function add(geo,x,y,z,color,rz,ry){
+    parts.push({geo:geo,x:x,y:y,z:z,color:color,rz:rz||0,ry:ry||0});
+  }
+  /* bayangan kontak + bogie */
+  add(box(L+0.5,0.16,W+1.0),0,0.1,0,0x232d28);
+  add(box(3.8,0.85,W-1.3),-L*0.33,0.55,0,0x1e2428);
+  add(box(3.8,0.85,W-1.3), L*0.33,0.55,0,0x1e2428);
+  if(kind==='loco'){
+    add(box(L,1.1,W),0,1.35,0,0x274435);                    /* rangka */
+    add(box(L*0.62,2.2,W-0.5),-L*0.1,3.0,0,0x2e7d4f);      /* kap mesin */
+    add(box(4.6,3.1,W-0.3),L*0.36,3.35,0,0x35915c);        /* kabin masinis */
+    add(box(0.35,1.3,W-1.4),L*0.36+2.35,3.9,0,0x14242e);   /* kaca depan */
+    add(box(L+0.08,0.7,W+0.08),0,2.05,0,0xf0b429);          /* strip kuning generik */
+    add(box(1.1,0.8,1.1),-L*0.3,4.5,0,0x3a454c);            /* cerobong */
+    add(box(1.1,0.8,1.1),-L*0.05,4.5,0,0x3a454c);
+    add(box(0.5,0.5,0.5),L/2+0.2,2.2,1.4,0xfff2c4);
+    add(box(0.5,0.5,0.5),L/2+0.2,2.2,-1.4,0xfff2c4);
+  }else{
+    add(box(L-0.8,0.75,W-0.35),0,1.1,0,0x9aa6ae);          /* skirt */
+    add(box(L,3.2,W),0,2.95,0,sp.body);                     /* badan */
+    add(box(L+0.07,0.85,W+0.07),0,2.0,0,route.color);       /* strip livery */
+    add(box(L-2.6,1.05,W+0.1),0,3.75,0,0x16262f);          /* strip jendela */
+    add(box(L-3.2,0.5,W-1.2),0,4.78,0,0xc9d2d8);           /* atap */
+    add(box(3.2,0.45,2.3),-L*0.22,5.15,0,0xaeb9c1);        /* AC atap */
+    add(box(3.2,0.45,2.3), L*0.22,5.15,0,0xaeb9c1);
+    /* pintu penumpang kedua sisi */
+    for(var di=0;di<sp.doors;di++){
+      var dx=sp.doors===1?0:(di/(sp.doors-1)-0.5)*(L-7);
+      [1,-1].forEach(function(side){
+        add(box(1.8,2.5,0.14),dx,2.75,side*(W/2+0.05),0xd4dade);
+        add(box(1.4,0.95,0.16),dx,3.5,side*(W/2+0.06),0x16262f);
+      });
+    }
+    /* gangway/bellows antar-gerbong di ujung belakang: celah tertutup */
+    add(box(1.0,2.7,W-1.5),-L/2-0.32,2.85,0,0x2b3338);
+    if(kind==='cab'){
+      if(sp.nose){ /* hidung aerodinamis Whoosh */
+        parts.push({geo:new THREE.CylinderGeometry(0.45,2.45,sp.nose,6),
+          x:L/2+sp.nose/2-0.4,y:2.7,z:0,color:sp.body,
+          rz:-Math.PI/2,ry:Math.PI/6,sx:1,sy:1,sz:0.82});
+        add(box(sp.nose*0.8,0.55,W-1.6),L/2+sp.nose*0.32,2.0,0,route.color);
+        add(box(0.4,0.45,0.9),L/2+sp.nose-0.7,2.15,1.15,0xfff2c4);
+        add(box(0.4,0.45,0.9),L/2+sp.nose-0.7,2.15,-1.15,0xfff2c4);
+      }else{
+        add(box(0.35,1.45,W-1.3),L/2+0.08,3.7,0,0x16262f); /* kaca kabin */
+        add(box(0.3,0.5,0.6),L/2+0.12,2.15,1.5,0xfff2c4);  /* lampu depan */
+        add(box(0.3,0.5,0.6),L/2+0.12,2.15,-1.5,0xfff2c4);
+        add(box(0.3,0.45,0.55),L/2+0.12,2.15,0,0xc8102e);
+      }
+    }
+    if(kind==='panto'){ /* pantograf berlian sederhana */
+      add(box(2.8,0.22,1.8),0,5.35,0,0x3a454c);
+      add(box(2.9,0.16,0.16),-0.75,5.95,0.7,0x2b3338,0.62);
+      add(box(2.9,0.16,0.16), 0.75,5.95,0.7,0x2b3338,-0.62);
+      add(box(2.9,0.16,0.16),-0.75,5.95,-0.7,0x2b3338,0.62);
+      add(box(2.9,0.16,0.16), 0.75,5.95,-0.7,0x2b3338,-0.62);
+      add(box(0.35,0.16,2.7),0,6.55,0,0x2b3338);
+    }
+  }
+  var geo=mergeParts(parts);
+  _carGeoCache[key]=geo;
+  return geo;
+}
+
 /* ===== Kendaraan ilustratif (pilot diorama) =====
    Mobil mainan instanced bergerak di ruas motorway/trunk/primary OSM.
    Kepadatan & kecepatannya ILUSTRATIF, bukan data volume lalu lintas.
@@ -2981,21 +3428,45 @@ function buildVehicles(){
   });
   if(!candidates.length) return;
   /* sebar deterministik ke seluruh jaringan jalan besar */
-  var MAXV=180;
+  var MAXV=180, placed={};
   for(var i=0;i<MAXV;i++){
-    var pm=candidates[Math.floor(hash2(i*3.7,i*9.1)*candidates.length)];
+    var ci=Math.floor(hash2(i*3.7,i*9.1)*candidates.length);
+    var pm=candidates[ci];
+    var dir=hash2(i*7.7,i*2.2)>0.5?1:-1;
+    /* Indonesia lalu lintas kiri: lajur selalu di sisi kiri arah jalan,
+       dua lajur searah (2,4 m / 5,6 m dari garis tengah ruas) */
+    var lane=hash2(i*6.3,i*3.9)>0.5?5.6:2.4;
+    var d=hash2(i*1.3,i*4.9)*pm.total;
+    /* jaga jarak awal antar-kendaraan sejalur agar tidak bertumpuk */
+    var key=ci+':'+dir+':'+lane, tries=0;
+    placed[key]=placed[key]||[];
+    while(tries<24 && placed[key].some(function(o){return Math.abs(o-d)<34;})){
+      d=(d+53)%pm.total; tries++;
+    }
+    placed[key].push(d);
     vehiclePaths.push(pm);
     vehicleState.push({
-      d:hash2(i*1.3,i*4.9)*pm.total,
-      dir:hash2(i*7.7,i*2.2)>0.5?1:-1,
-      speed:42+hash2(i*5.1,i*8.3)*30, /* m/dtk tampilan, ilustratif */
-      lane:(hash2(i*6.3,i*3.9)>0.5?1:-1)*4.2
+      d:d, dir:dir,
+      /* kecepatan sama per lajur: platoon menjaga jarak, tidak menumpuk;
+         m/dtk tampilan, ilustratif bukan volume lalu lintas */
+      speed:lane>4?34:46,
+      lane:lane
     });
   }
-  var geo=new THREE.BoxGeometry(7.2,2.3,3.3);
-  geo.translate(0,1.5,0); /* badan; kabin kaca digambar shader warna instans */
+  /* mobil mainan: badan + kabin kaca + roda, satu geometri instanced */
+  var geo=mergeParts([
+    {geo:box(7.4,0.18,3.9),x:0,y:0.12,z:0,color:0x2c3530},
+    {geo:box(7.2,1.5,3.3),x:0,y:1.15,z:0,color:0xffffff},
+    {geo:box(3.9,1.25,2.95),x:-0.25,y:2.45,z:0,color:0x39434c},
+    {geo:box(1.1,1.1,0.5),x:2.45,y:0.55,z:1.55,color:0x14181b},
+    {geo:box(1.1,1.1,0.5),x:2.45,y:0.55,z:-1.55,color:0x14181b},
+    {geo:box(1.1,1.1,0.5),x:-2.45,y:0.55,z:1.55,color:0x14181b},
+    {geo:box(1.1,1.1,0.5),x:-2.45,y:0.55,z:-1.55,color:0x14181b},
+    {geo:box(0.35,0.45,0.7),x:3.65,y:1.25,z:1.05,color:0xfff2c4},
+    {geo:box(0.35,0.45,0.7),x:3.65,y:1.25,z:-1.05,color:0xfff2c4}
+  ]);
   vehicleMesh=new THREE.InstancedMesh(geo,
-    new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),MAXV);
+    new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,flatShading:true}),MAXV);
   var palette=[0xe0524d,0xf2f4f6,0x3a7bd5,0xf0b429,0x43a35f,0x8e5bb5,0x2b2f36,0xf28c38];
   var col=new THREE.Color();
   for(i=0;i<MAXV;i++){ col.setHex(palette[i%palette.length]); vehicleMesh.setColorAt(i,col); }
@@ -3026,9 +3497,9 @@ function updateVehicles(dt){
       if(st.d<0){ st.d=0; st.dir=1; }
     }
     var pos=pathPos(pm,st.d);
-    var lane=st.lane*st.dir;
+    var lane=st.lane*st.dir; /* offset kiri arah perjalanan */
     _vd.position.set(pos.x-pos.dy*lane,terrainYAt(pos.x,pos.y)*TIME_U.uTerrain.value+0.9,-(pos.y+pos.dx*lane));
-    _vd.rotation.set(0,Math.atan2(-pos.dy*st.dir,pos.dx*st.dir),0);
+    _vd.rotation.set(0,Math.atan2(pos.dy*st.dir,pos.dx*st.dir),0);
     _vd.updateMatrix();
     vehicleMesh.setMatrixAt(i,_vd.matrix);
   }
@@ -3724,47 +4195,33 @@ function buildTransport(){
       var ang=best?Math.atan2(-best[1],best[0]):0;
       stationPts.push({x:xy[0],y:xy[1],h:route.y,color:route.color,ang:ang});
     });
-    /* rangkaian ilustratif: 2 kereta per rute, 4 gerbong */
-    var bodyMat=new THREE.MeshLambertMaterial({color:0xf2f4f6,flatShading:true});
-    var stripeMat=new THREE.MeshLambertMaterial({color:route.color,flatShading:true});
-    var glassMat=new THREE.MeshLambertMaterial({color:0x14242e,flatShading:true});
-    var roofMat=new THREE.MeshLambertMaterial({color:0xc9d2d8,flatShading:true});
-    var lampMat=new THREE.MeshLambertMaterial({color:0xfff2c4,emissive:0xaa7a1a});
-    var sleek = route.id==='whoosh';
-    var carLen = sleek?30:25, carH = sleek?3.9:4.6;
+    /* rangkaian ilustratif menyambung rapih: 2 rangkaian per rute,
+       jumlah gerbong per moda (KRL 8, MRT 6, LRT Jakarta 2,
+       LRT Jabodebek 6, KAJJ lokomotif+7, Whoosh 8), pitch = panjang
+       gerbong + 0,7 m gangway sehingga antar-gerbong nyaris menempel */
+    var sp=TRAIN_SPEC[route.id];
+    var carMat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true});
+    var pitch=sp.len+0.7;
     for(var ti=0;ti<2;ti++){
       var cars=[];
-      for(var ci=0;ci<4;ci++){
+      for(var ci2=0;ci2<sp.cars;ci2++){
+        var kind='mid';
+        if(sp.loco && (ci2===0 || ci2===sp.cars-1)) kind='loco';
+        else if(ci2===0 || ci2===sp.cars-1) kind='cab';
+        else if(sp.panto.indexOf(ci2)>=0) kind='panto';
         var car=new THREE.Group();
-        var body=new THREE.Mesh(new THREE.BoxGeometry(carLen,carH,5.2),bodyMat);
-        body.position.y=0.4+carH/2;
-        var stripe=new THREE.Mesh(new THREE.BoxGeometry(carLen+0.2,1.4,5.4),stripeMat);
-        stripe.position.y=1.8;
-        var winBand=new THREE.Mesh(new THREE.BoxGeometry(carLen-2,1.15,5.45),glassMat);
-        winBand.position.y=0.4+carH-1.05;
-        var roof=new THREE.Mesh(new THREE.BoxGeometry(carLen-3,0.55,4.4),roofMat);
-        roof.position.y=0.4+carH+0.28;
-        car.add(body,stripe,winBand,roof);
-        if(ci===0){ /* hidung + lampu depan rangkaian (ilustratif) */
-          var nose=new THREE.Mesh(new THREE.CylinderGeometry(0.4,2.6,sleek?7:4,4),bodyMat);
-          nose.rotation.z=-Math.PI/2; nose.rotation.y=Math.PI/4;
-          nose.position.set(carLen/2+(sleek?3.4:1.9),0.4+carH/2,0);
-          var lamp=new THREE.Mesh(new THREE.SphereGeometry(0.55,8,6),lampMat);
-          lamp.position.set(carLen/2+(sleek?6.6:3.6),1.7,0);
-          car.add(nose,lamp);
-        }
-        if(!sleek && ci%2===1){ /* pantograf semu KRL/MRT/LRT/KAJJ */
-          var pant=new THREE.Mesh(new THREE.BoxGeometry(3.4,0.28,2.6),glassMat);
-          pant.position.y=0.4+carH+1.15;
-          var pantLeg=new THREE.Mesh(new THREE.BoxGeometry(0.3,1.1,0.3),glassMat);
-          pantLeg.position.y=0.4+carH+0.6;
-          car.add(pant,pantLeg);
-        }
+        var mesh=new THREE.Mesh(carGeometry(route,kind),carMat);
+        if(ci2===sp.cars-1 && sp.cars>1) mesh.rotation.y=Math.PI; /* kabin/ekor menghadap belakang */
+        car.add(mesh);
+        car.userData={routeId:route.id,routeName:route.name,cars:sp.cars,
+                      speed:TRAIN_SPEC[route.id].kmh};
         transportGroup.add(car);
         cars.push(car);
       }
-      trainState.push({route:route,cars:cars,
-        d:(ti*0.5+0.18)*route._pm.total,dir:ti? -1:1});
+      var half=(sp.cars-1)/2*pitch;
+      trainState.push({route:route,cars:cars,pitch:pitch,carLen:sp.len,half:half,
+        d:Math.max(half+60,Math.min(route._pm.total-half-60,(ti*0.5+0.22)*route._pm.total)),
+        dir:ti?-1:1});
     }
   });
   if(idx.length){
@@ -3890,7 +4347,8 @@ function buildRouteList(){
     btn.type='button'; btn.className='route';
     var hex='#'+new THREE.Color(route.color).getHexString();
     btn.innerHTML='<span class="chip" style="background:'+hex+'"></span><span>'+
-      escapeHtml(route.name)+'<small>'+escapeHtml(route.sub)+' · fokus: '+
+      escapeHtml(route.name)+'<small>'+escapeHtml(route.sub)+' · '+TRAIN_SPEC[route.id].cars+' gerbong · ±'+
+      TRAIN_SPEC[route.id].kmh+' km/jam ilustratif (bukan jadwal) · fokus: '+
       escapeHtml(route.focus[0])+'</small></span>';
     btn.addEventListener('click',function(){
       if(!state.transport && typeof setTransportLayer==='function')
@@ -3910,16 +4368,23 @@ function updateTrains(dt){
   if(!transportGroup || !transportGroup.visible) return;
   var speedMul=state.lite?0.55:1; /* hemat daya: rangkaian melambat */
   trainState.forEach(function(tr){
-    var pm=tr.route._pm;
+    var pm=tr.route._pm, n=tr.cars.length;
     if(dt>0){
       tr.d+=tr.route.speed*speedMul*dt*tr.dir;
-      if(tr.d>pm.total){ tr.d=pm.total; tr.dir=-1; }
-      if(tr.d<0){ tr.d=0; tr.dir=1; }
+      if(tr.d>pm.total-tr.half){ tr.d=pm.total-tr.half; tr.dir=-1; }
+      if(tr.d<tr.half){ tr.d=tr.half; tr.dir=1; }
     }
     tr.cars.forEach(function(car,ci){
-      var pos=pathPos(pm,tr.d-ci*(tr.route.id==='whoosh'?32:27)*tr.dir);
-      car.position.set(pos.x,tr.route.y+terrainYAt(pos.x,pos.y)*TIME_U.uTerrain.value,-pos.y);
-      car.rotation.y=Math.atan2(-pos.dy*tr.dir,pos.dx*tr.dir);
+      /* pusat gerbong di sepanjang rel; arah gerbong = tali busur
+         bogie-belakang -> bogie-depan, jadi tiap gerbong berartikulasi
+         mengikuti lengkung dan sambungan antar-gerbong tetap rapih
+         di tikungan (bukan kotak kaku memotong lengkung) */
+      var dc=tr.d+((n-1)/2-ci)*tr.pitch*tr.dir;
+      var b=tr.carLen*0.33;
+      var pA=pathPos(pm,dc-b*tr.dir), pB=pathPos(pm,dc+b*tr.dir);
+      var cx=(pA.x+pB.x)/2, cy=(pA.y+pB.y)/2;
+      car.position.set(cx,tr.route.y+terrainYAt(cx,cy)*TIME_U.uTerrain.value,-cy);
+      car.rotation.y=Math.atan2(pB.y-pA.y,pB.x-pA.x); /* z=-y: heading peta -> rotasi Y */
     });
   });
 }
@@ -4752,7 +5217,7 @@ function loadCurrent(reframe,userInitiated){
            !window.matchMedia('(max-width:900px)').matches){
           /* di ponsel baris panduan ini dilewati agar penghitung ringkas
              dan tidak menutupi peta; panduan sama ada di ⓘ Cara kerja LOD */
-          extra='Contoh ringan: satu kelurahan utuh (±19 KB) — buka Kontrol ▾ lalu Wilayah untuk wilayah lain/Seluruh Jakarta.';
+          extra='Contoh ringan: satu kelurahan utuh (±19 KB) — buka Peta/Pengaturan ▾ lalu Wilayah untuk wilayah lain/Seluruh Jakarta.';
         }else if(!multi && units[0].type==='kecamatan' && units[0].totalN>capSemua()){
           extra='Di atas batas nyaman — pilih satu kelurahan untuk lebih ringan.';
         }
@@ -5556,5 +6021,244 @@ setDensityUI();   /* default Cepat di ponsel/koneksi lambat, Padat di desktop ce
 setLiteUI();
 boot();
 </script>
+
+<script>
+/* ===== UI INDOMAP orisinal: panel satu-satu, rail, dock ===== */
+(function(){
+  function $(id){return document.getElementById(id);}
+  var stage=$('stageWrap'), sidebar=document.querySelector('.sidebar');
+  /* Pindah kontrol lama ke panel (handler lama tetap melekat) */
+  var toolbar=document.querySelector('.toolbar');
+  $('petaControls').appendChild(toolbar);
+  $('petaLegend').appendChild($('legendWrap'));
+  $('legendWrap').classList.remove('collapsed');
+  var atur=$('aturControls');
+  atur.appendChild($('powerBtn')); $('powerBtn').textContent='Hemat daya';
+  atur.appendChild($('liteToggle'));
+  atur.appendChild($('resetCam'));
+  var dens=$('aturDensity');
+  dens.appendChild($('densitySeg'));
+  dens.appendChild($('lodBtn'));
+  dens.appendChild($('seluruhBtn'));
+  /* Kompas lama ke chrome kanan atas; skala dicerminkan dari minimap */
+  $('chromeTR').appendChild($('northBtn'));
+  setInterval(function(){
+    var t=$('scaleText').textContent;
+    if(t && t!=='—') $('scalePill').textContent=t;
+  },500);
+  /* Tombol dock baru: Peta, Info, Pengaturan */
+  var dock=document.querySelector('.dock');
+  dock.insertBefore($('weatherBtn'),$('transportBtn'));
+  function dockBtn(id,label,title){
+    var b=document.createElement('button');
+    b.type='button'; b.id=id; b.textContent=label; b.title=title;
+    b.setAttribute('aria-expanded','false');
+    dock.appendChild(b); return b;
+  }
+  var petaBtn=dockBtn('petaBtn','Peta','Layer, warna, legenda, dan atribusi');
+  var infoBtn=dockBtn('infoBtn','Info','Ringkasan, Legenda Zona, Landmark, dan SUMBER');
+  var aturBtn=dockBtn('aturBtn','Pengaturan','Hemat daya, Mode Ringan, kepadatan data, LOD, minimap');
+  petaBtn.setAttribute('aria-controls','panelPeta');
+  aturBtn.setAttribute('aria-controls','panelAtur');
+  /* Drawer Info: tombol tutup + SUMBER ringkas */
+  var dc=document.createElement('button');
+  dc.type='button'; dc.className='drawer-close'; dc.textContent='×';
+  dc.setAttribute('aria-label','Tutup menu Info');
+  sidebar.insertBefore(dc,sidebar.firstChild);
+  var sumber=document.createElement('div');
+  sumber.className='drawer-sumber';
+  sumber.innerHTML='<b>SUMBER</b><ol>'+
+    '<li>Nama Bangunan dari Tata Ruang DKI Jakarta (total 1.202 bernama).</li>'+
+    '<li>Tinggi 3D bangunan dari RDTR DKI Jakarta.</li>'+
+    '<li>Jumlah Lantai adalah Estimasi dari Tinggi ÷ 3,5 m per-lantai.</li>'+
+    '<li>Terrain DEMNAS © BIG (relief visual ×2, bukan survei); jalan &amp; sungai © OpenStreetMap contributors; pohon tajuk Sentinel-2 proksi NDVI, bukan inventaris pohon.</li>'+
+    '<li>Rel &amp; kendaraan bergerak ilustratif — bukan jadwal operator atau volume lalu lintas.</li></ol>';
+  sidebar.appendChild(sumber);
+  /* Tombol tutup view Ringkasan/Legenda/Landmark */
+  ['view-ringkasan','view-legenda','view-landmark'].forEach(function(id){
+    var v=$(id), b=document.createElement('button');
+    b.type='button'; b.className='view-close'; b.textContent='×';
+    b.setAttribute('aria-label','Tutup panel');
+    b.addEventListener('click',function(){ closeAll(); });
+    v.insertBefore(b,v.firstChild);
+  });
+
+  function syncDock(){
+    petaBtn.setAttribute('aria-expanded',String($('panelPeta').classList.contains('on')));
+    aturBtn.setAttribute('aria-expanded',String($('panelAtur').classList.contains('on')));
+    infoBtn.setAttribute('aria-expanded',String(sidebar.classList.contains('drawer-open')));
+  }
+  function closeAll(except){
+    if(except!=='peta') $('panelPeta').classList.remove('on');
+    if(except!=='atur') $('panelAtur').classList.remove('on');
+    if(except!=='info') sidebar.classList.remove('drawer-open');
+    if(except!=='transport' && $('transportCard').classList.contains('on'))
+      $('transportClose').click();
+    if(except!=='wilayah' && $('wilayahPanel').classList.contains('on'))
+      $('wpClose').click();
+    if(except!=='lod' && $('lodPop').classList.contains('on'))
+      $('lodClose').click();
+    if(except!=='infoCard' && $('infoCard').classList.contains('on'))
+      $('infoClose').click();
+    if(except!=='view'){
+      var open=document.querySelector('.view.on:not(#view-3d)');
+      if(open) document.querySelector('#menu button[data-view="3d"]').click();
+    }
+    $('panelPeta').setAttribute('aria-hidden',String(!$('panelPeta').classList.contains('on')));
+    $('panelAtur').setAttribute('aria-hidden',String(!$('panelAtur').classList.contains('on')));
+    syncDock();
+  }
+  window.__uiCloseAll=closeAll;
+  function togglePanel(name,panel){
+    var willOpen=!panel.classList.contains('on');
+    closeAll(willOpen?name:null);
+    panel.classList.toggle('on',willOpen);
+    panel.setAttribute('aria-hidden',String(!willOpen));
+    syncDock();
+  }
+  petaBtn.addEventListener('click',function(){ togglePanel('peta',$('panelPeta')); });
+  aturBtn.addEventListener('click',function(){ togglePanel('atur',$('panelAtur')); });
+  infoBtn.addEventListener('click',function(){
+    var willOpen=!sidebar.classList.contains('drawer-open');
+    closeAll(willOpen?'info':null);
+    sidebar.classList.toggle('drawer-open',willOpen);
+    syncDock();
+  });
+  dc.addEventListener('click',function(){ closeAll(); });
+  document.querySelectorAll('[data-close-panel]').forEach(function(b){
+    b.addEventListener('click',function(){ closeAll(); });
+  });
+  /* Satu panel pada satu waktu: pemicu lama menutup panel lain dulu */
+  $('transportBtn').addEventListener('click',function(){
+    if(!$('transportCard').classList.contains('on')) closeAll('transport');
+  },true);
+  $('wilayahBtn').addEventListener('click',function(){
+    if(!$('wilayahPanel').classList.contains('on')) closeAll('wilayah');
+  },true);
+  $('seluruhBtn').addEventListener('click',function(){ closeAll('wilayah'); },true);
+  $('lodBtn').addEventListener('click',function(){
+    if(!$('lodPop').classList.contains('on')) closeAll('lod');
+  },true);
+  document.querySelectorAll('#menu button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      sidebar.classList.remove('drawer-open');
+      if(btn.dataset.view!=='3d') closeAll('view'); else closeAll();
+      syncDock();
+    },true);
+  });
+  /* Ketuk luar panel / Esc menutup (klik peta tetap memilih bangunan) */
+  document.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.ui-panel,.sidebar,.transport-card,.wilayah-panel,'+
+      '.lod-pop,.info-card,.view:not(#view-3d),.dock,.rail,.hud-top,#chromeTR,.minimap'))
+      return;
+    closeAll();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') closeAll();
+  });
+
+  /* Rail: zoom benar-benar menggerakkan kamera OrbitControls yang ada */
+  function zoomBy(factor){
+    if(typeof camera==='undefined'||!camera||typeof controls==='undefined'||!controls) return;
+    var off=camera.position.clone().sub(controls.target);
+    var dist=off.length();
+    var next=Math.max(controls.minDistance||60,
+              Math.min(controls.maxDistance||45000,dist*factor));
+    var pos=controls.target.clone().add(off.multiplyScalar(next/dist));
+    camTween={t0:performance.now(),dur:450,p0:camera.position.clone(),p1:pos,
+              g0:controls.target.clone(),g1:controls.target.clone()};
+    if(typeof requestRender==='function') requestRender();
+  }
+  $('zoomInBtn').addEventListener('click',function(){ zoomBy(0.68); });
+  $('zoomOutBtn').addEventListener('click',function(){ zoomBy(1.47); });
+  $('railNorthBtn').addEventListener('click',function(){ $('northBtn').click(); });
+  $('homeBtn').addEventListener('click',function(){ $('resetCam').click(); });
+  $('fsBtn').addEventListener('click',function(){
+    try{
+      if(document.fullscreenElement) document.exitFullscreen();
+      else if(stage.requestFullscreen) stage.requestFullscreen();
+    }catch(e){}
+  });
+  document.addEventListener('fullscreenchange',function(){
+    if(typeof resizeGL==='function') setTimeout(resizeGL,60);
+  });
+
+  /* Minimap: desktop tampil, HP mati default (toggle di Pengaturan) */
+  var minimap=document.querySelector('.minimap'), mmBtn=$('minimapToggle');
+  function mmVisible(){
+    return window.matchMedia('(max-width:900px)').matches
+      ? minimap.classList.contains('mm-on')
+      : !minimap.classList.contains('mm-off');
+  }
+  function syncMm(){
+    var on=mmVisible();
+    mmBtn.textContent='Minimap: '+(on?'Hidup':'Mati');
+    mmBtn.setAttribute('aria-pressed',String(on));
+  }
+  mmBtn.addEventListener('click',function(){
+    if(window.matchMedia('(max-width:900px)').matches)
+      minimap.classList.toggle('mm-on');
+    else minimap.classList.toggle('mm-off');
+    syncMm();
+  });
+  syncMm();
+
+  /* Info klik HP: geser turun untuk menutup (bottom sheet) */
+  var info=$('infoCard'), touchY=null;
+  info.addEventListener('touchstart',function(e){
+    touchY=e.touches[0].clientY;
+  },{passive:true});
+  info.addEventListener('touchend',function(e){
+    if(touchY===null) return;
+    var dy=e.changedTouches[0].clientY-touchY;
+    if(dy>64 && info.scrollTop<=0) $('infoClose').click();
+    touchY=null;
+  },{passive:true});
+  /* Klik rangkaian kereta: kartu rute kecil (bukan jadwal/volume) */
+  var trainCard=$('trainCard'), downAt=null;
+  $('trainCardClose').addEventListener('click',function(){
+    trainCard.classList.remove('on');
+  });
+  stage.addEventListener('pointerdown',function(e){
+    downAt={x:e.clientX,y:e.clientY,t:performance.now()};
+  });
+  stage.addEventListener('pointerup',function(e){
+    if(!downAt) return;
+    var moved=Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y);
+    var dt=performance.now()-downAt.t; downAt=null;
+    if(moved>7||dt>500) return;
+    if(e.target.closest('.dock,.rail,.ui-panel,.sidebar,.transport-card,'+
+      '.wilayah-panel,.lod-pop,.info-card,.hud-top,#chromeTR,#trainCard')) return;
+    if(typeof camera==='undefined'||!camera||typeof trainState==='undefined') return;
+    var r=stage.getBoundingClientRect();
+    var ndc=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,
+                              -((e.clientY-r.top)/r.height)*2+1);
+    var ray=new THREE.Raycaster(); ray.setFromCamera(ndc,camera);
+    var meshes=[];
+    trainState.forEach(function(tr){ tr.cars.forEach(function(car){
+      car.children.forEach(function(m){ m.userData.carRef=car; meshes.push(m); });
+    }); });
+    var hit=ray.intersectObjects(meshes,false)[0];
+    if(hit){
+      var u=hit.object.userData.carRef.userData;
+      $('trainCardText').innerHTML='<b>'+u.routeName+'</b> · '+u.cars+
+        ' gerbong · ±'+u.speed+
+        ' km/jam ilustratif — bukan jadwal operator / volume lalu lintas';
+      closeAll('infoCard');
+      $('infoCard').classList.remove('on');
+      trainCard.classList.add('on');
+    }else{
+      trainCard.classList.remove('on');
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') trainCard.classList.remove('on');
+  });
+  dock.scrollLeft=0;
+  setTimeout(function(){ dock.scrollLeft=0; },350);
+  syncDock();
+})();
+</script>
+
 </body>
 </html>
