@@ -750,7 +750,9 @@
   .dock{background:var(--ui-glass);color:var(--ui-ink);border:1px solid var(--ui-line);
     box-shadow:var(--ui-shadow);backdrop-filter:blur(12px) saturate(1.2);text-shadow:none;
     bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    max-width:min(1180px,calc(100% - 24px));padding:8px 12px;border-radius:18px;z-index:20}
+    width:max-content;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center;
+    padding:8px 12px;border-radius:18px;z-index:20}
+  .dock>*{flex:none}
   .dock-clock b{color:var(--ui-ink);font-size:20px}
   .dock-clock span{color:var(--ui-muted)}
   .dock button{background:transparent;border:1px solid transparent;color:var(--ui-ink);
@@ -907,7 +909,7 @@
     .north{width:42px;height:42px}
     .rail{left:10px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .rail button{width:42px;height:42px}
-    .dock{left:8px;right:8px;transform:none;max-width:none;justify-content:flex-start;
+    .dock{left:8px;right:8px;transform:none;width:auto;max-width:none;justify-content:flex-start;
       flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
       gap:5px;padding:7px 9px;
       bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
